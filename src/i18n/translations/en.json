@@ -1,5 +1,7 @@
 {
     "Lines": "Line",
     "Remove this name": "Delete this name",
-    "Translation language": "Language"
+    "Translation language": "Language",
+    "Uploaded palettes pending for review": "Uploaded palettes pending review",
+    "Your inputs contain the following errors. Please consider fixing it before submitting.": "Your inputs contain the following errors. Please consider fixing them before submitting."
 }
