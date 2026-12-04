@@ -180,7 +180,7 @@ export const DATA_SOURCE_DISPLAY_TEXT: Record<DataSource, Translation> = {
         ko: '8. 위키백과',
     },
     OTHER: {
-        en: '9. Others (Please indicate below)',
+        en: '9. Others (please indicate below)',
         'zh-Hans': '9. 其他（请于下方注明）',
         'zh-Hant': '9. 其他（請於下方註明）',
         ja: '9. その他（以下に記入してください）',
