@@ -46,7 +46,7 @@ export default function LinesSection() {
         <RMSection>
             <RMSectionHeader>
                 <Title order={2} size="h4">
-                    {t('Lines')}
+                    {t('Line')}
                 </Title>
 
                 <PantoneChecker ml="auto" />
