@@ -22,7 +22,7 @@ export default function SubmitModalStepError(props: SubmitModalStepErrorProps) {
         <>
             <Stack gap="xs" className={classes['step-body']}>
                 <Text>
-                    {t('Your inputs contain the following errors. Please consider fixing it before submitting.')}
+                    {t('Your inputs contain the following errors. Please consider fixing them before submitting.')}
                 </Text>
 
                 {countryErrors.length > 0 && (
@@ -54,7 +54,7 @@ export default function SubmitModalStepError(props: SubmitModalStepErrorProps) {
                 {Object.values(lineErrors).flat().length > 0 && (
                     <>
                         <Title order={3} size="h5">
-                            {t('Lines')}
+                            {t('Line')}
                         </Title>
                         <List size="sm" withPadding aria-label={t('List of line errors')}>
                             {Object.entries(lineErrors).map(([item, errors]) => (
