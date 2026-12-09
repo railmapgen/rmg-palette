@@ -1,0 +1,32 @@
+[
+    {
+        "id": "blue",
+        "colour": "#3272B3",
+        "fg": "#fff",
+        "name": {
+            "en": "Blue Line / Waterfront Line",
+            "zh-Hans": "蓝线 / 滨水线",
+            "zh-Hant": "藍線 / 濱水線"
+        }
+    },
+    {
+        "id": "green",
+        "colour": "#8FB63B",
+        "fg": "#fff",
+        "name": {
+            "en": "Green Line",
+            "zh-Hans": "绿线",
+            "zh-Hant": "綠線"
+        }
+    },
+    {
+        "id": "red",
+        "colour": "#FE2E18",
+        "fg": "#fff",
+        "name": {
+            "en": "Red Line",
+            "zh-Hans": "红线",
+            "zh-Hant": "紅線"
+        }
+    }
+]
