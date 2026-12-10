@@ -1,0 +1,262 @@
+[
+    {
+        "id": "s2",
+        "colour": "#5ba225",
+        "fg": "#fff",
+        "name": {
+            "en": "S 2"
+        }
+    },
+    {
+        "id": "s3",
+        "colour": "#008ccd",
+        "fg": "#fff",
+        "name": {
+            "en": "S 3"
+        }
+    },
+    {
+        "id": "s4",
+        "colour": "#f3604c",
+        "fg": "#fff",
+        "name": {
+            "en": "S 4",
+            "de": "Sihltalbahn"
+        }
+    },
+    {
+        "id": "s5",
+        "colour": "#56afc7",
+        "fg": "#fff",
+        "name": {
+            "en": "S 5"
+        }
+    },
+    {
+        "id": "s6",
+        "colour": "#433173",
+        "fg": "#fff",
+        "name": {
+            "en": "S 6"
+        }
+    },
+    {
+        "id": "s7",
+        "colour": "#ffa201",
+        "fg": "#000",
+        "name": {
+            "en": "S 7"
+        }
+    },
+    {
+        "id": "s8",
+        "colour": "#2d135d",
+        "fg": "#fff",
+        "name": {
+            "en": "S 8"
+        }
+    },
+    {
+        "id": "s9",
+        "colour": "#219433",
+        "fg": "#fff",
+        "name": {
+            "en": "S 9"
+        }
+    },
+    {
+        "id": "s10",
+        "colour": "#ffb137",
+        "fg": "#000",
+        "name": {
+            "en": "S 10",
+            "de": "Uetlibergbahn"
+        }
+    },
+    {
+        "id": "s11",
+        "colour": "#b8a2ce",
+        "fg": "#fff",
+        "name": {
+            "en": "S 11"
+        }
+    },
+    {
+        "id": "s12",
+        "colour": "#de0a16",
+        "fg": "#fff",
+        "name": {
+            "en": "S 12"
+        }
+    },
+    {
+        "id": "s13",
+        "colour": "#9a6b31",
+        "fg": "#fff",
+        "name": {
+            "en": "S 13"
+        }
+    },
+    {
+        "id": "s14",
+        "colour": "#613717",
+        "fg": "#fff",
+        "name": {
+            "en": "S 14"
+        }
+    },
+    {
+        "id": "s15",
+        "colour": "#c3a27c",
+        "fg": "#fff",
+        "name": {
+            "en": "S 15"
+        }
+    },
+    {
+        "id": "s16",
+        "colour": "#7eb69e",
+        "fg": "#fff",
+        "name": {
+            "en": "S 16"
+        }
+    },
+    {
+        "id": "s17",
+        "colour": "#008eac",
+        "fg": "#fff",
+        "name": {
+            "en": "S 17",
+            "de": "Bremgarten-Dietikon-Bahn"
+        }
+    },
+    {
+        "id": "s18",
+        "colour": "#e43a2d",
+        "fg": "#fff",
+        "name": {
+            "en": "S 18",
+            "zh-Hans": "Forchbahn"
+        }
+    },
+    {
+        "id": "s19",
+        "colour": "#e77a1e",
+        "fg": "#fff",
+        "name": {
+            "en": "S 19"
+        }
+    },
+    {
+        "id": "s20",
+        "colour": "#b94b8f",
+        "fg": "#fff",
+        "name": {
+            "en": "S 20"
+        }
+    },
+    {
+        "id": "s21",
+        "colour": "#a3ccee",
+        "fg": "#fff",
+        "name": {
+            "en": "S 21"
+        }
+    },
+    {
+        "id": "s23",
+        "colour": "#73b24b",
+        "fg": "#fff",
+        "name": {
+            "en": "S 23"
+        }
+    },
+    {
+        "id": "s24",
+        "colour": "#946644",
+        "fg": "#fff",
+        "name": {
+            "en": "S 24"
+        }
+    },
+    {
+        "id": "s25",
+        "colour": "#b41e8e",
+        "fg": "#fff",
+        "name": {
+            "en": "S 25"
+        }
+    },
+    {
+        "id": "s26",
+        "colour": "#027fa1",
+        "fg": "#fff",
+        "name": {
+            "en": "S 26"
+        }
+    },
+    {
+        "id": "s29",
+        "colour": "#32a384",
+        "fg": "#fff",
+        "name": {
+            "en": "S 29"
+        }
+    },
+    {
+        "id": "s30",
+        "colour": "#0086ce",
+        "fg": "#fff",
+        "name": {
+            "en": "S 30"
+        }
+    },
+    {
+        "id": "s33",
+        "colour": "#3ba7df",
+        "fg": "#fff",
+        "name": {
+            "en": "S 33"
+        }
+    },
+    {
+        "id": "s35",
+        "colour": "#87c0ea",
+        "fg": "#fff",
+        "name": {
+            "en": "S 35"
+        }
+    },
+    {
+        "id": "s36",
+        "colour": "#c67aac",
+        "fg": "#fff",
+        "name": {
+            "en": "S 36"
+        }
+    },
+    {
+        "id": "s40",
+        "colour": "#b09bc5",
+        "fg": "#fff",
+        "name": {
+            "en": "S 40"
+        }
+    },
+    {
+        "id": "s41",
+        "colour": "#eaa78e",
+        "fg": "#fff",
+        "name": {
+            "en": "S 41"
+        }
+    },
+    {
+        "id": "s42",
+        "colour": "#764928",
+        "fg": "#fff",
+        "name": {
+            "en": "S 42"
+        }
+    }
+]
