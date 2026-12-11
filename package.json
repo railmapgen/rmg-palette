@@ -12,7 +12,7 @@
         "@railmapgen/mantine-components": "^0.2.8",
         "@railmapgen/rmg-palette-resources": "file:package",
         "@railmapgen/rmg-runtime": "^13.0.2",
-        "@railmapgen/rmg-translate": "^3.4.5",
+        "@railmapgen/rmg-translate": "^3.5.5",
         "@reduxjs/toolkit": "^2.11.2",
         "date-fns": "^4.1.0",
         "react": "^19.2.5",
@@ -60,5 +60,5 @@
         "postinstall": "cd ./package && npm i",
         "preview": "vite preview"
     },
-    "version": "1.0.58"
+    "version": "1.0.60"
 }

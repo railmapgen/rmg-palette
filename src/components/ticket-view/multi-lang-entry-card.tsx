@@ -39,7 +39,7 @@ export const MultiLangEntryCardInner = (props: MultiLangEntryCardProps) => {
                     <Group gap="xs" flex={1} grow>
                         <Select
                             size="xs"
-                            aria-label={t('Language')}
+                            aria-label={t('Translation language')}
                             value={lang}
                             onChange={value => onLangSwitch(lang, value as LanguageCode)}
                             data={languageOptions}
@@ -72,8 +72,8 @@ export const MultiLangEntryCardInner = (props: MultiLangEntryCardProps) => {
                             <ActionIcon
                                 size="sm"
                                 variant="outline"
-                                aria-label={t('Remove this name')}
-                                title={t('Remove this name')}
+                                aria-label={t('Delete this name')}
+                                title={t('Delete this name')}
                                 onClick={() => onRemove(lang as LanguageCode)}
                                 ml={4}
                             >
