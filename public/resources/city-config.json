@@ -372,6 +372,15 @@
         }
     },
     {
+        "id": "cleveland",
+        "country": "US",
+        "name": {
+            "en": "Cleveland",
+            "zh-Hans": "克利夫兰",
+            "zh-Hant": "克利夫蘭"
+        }
+    },
+    {
         "id": "cochabamba",
         "country": "BO",
         "name": {
