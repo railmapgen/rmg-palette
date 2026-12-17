@@ -1,7 +1,7 @@
 [
     {
         "id": "wh1",
-        "colour": "#e3002b",
+        "colour": "#CC0605",
         "fg": "#fff",
         "name": {
             "en": "Line 1",
@@ -11,7 +11,7 @@
     },
     {
         "id": "wh2",
-        "colour": "#4a86e8",
+        "colour": "#2271B3",
         "fg": "#fff",
         "name": {
             "en": "Line 2",
