@@ -830,6 +830,15 @@
         }
     },
     {
+        "id": "houston",
+        "country": "US",
+        "name": {
+            "en": "Houston",
+            "zh-Hans": "休斯敦",
+            "zh-Hant": "休士頓"
+        }
+    },
+    {
         "id": "iashi",
         "country": "RO",
         "name": {
