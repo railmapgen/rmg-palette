@@ -12,6 +12,9 @@ import { zhCN } from 'date-fns/locale/zh-CN';
 import { zhHK } from 'date-fns/locale/zh-HK';
 import { ja } from 'date-fns/locale/ja';
 import { ko } from 'date-fns/locale/ko';
+import { fr } from 'date-fns/locale/fr';
+import { es } from 'date-fns/locale/es';
+import { ru } from 'date-fns/locale/ru';
 
 const getLocale = () => {
     switch (rmgRuntime.getLanguage()) {
@@ -23,6 +26,12 @@ const getLocale = () => {
             return ja;
         case 'ko':
             return ko;
+        case 'fr':
+            return fr;
+        case 'es':
+            return es;
+        case 'ru':
+            return ru;
         default:
             return undefined;
     }
