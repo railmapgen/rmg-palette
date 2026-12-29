@@ -15,6 +15,10 @@ describe('normalisePantoneCode', () => {
         ['13-0647', '13-0647 TCX'],
         ['13-0647 tcx', '13-0647 TCX'],
         ['13 0647 TCX', '13-0647 TCX'],
+        ['Cool Gray 9 C', 'COOL GRAY 9 C'],
+        ['cool-gray-9-c', 'COOL GRAY 9 C'],
+        ['Process Blue C', 'PROCESS BLUE C'],
+        ['process-blue-c', 'PROCESS BLUE C'],
     ])('normalises %s to %s', (input, expected) => {
         expect(normalisePantoneCode(input)).toBe(expected);
     });
@@ -25,6 +29,9 @@ describe('getRGBByPantone', () => {
         await expect(getRGBByPantone('130 C')).resolves.toBe('#F2A900');
         await expect(getRGBByPantone('7405 U')).resolves.toBe('#E6B10E');
         await expect(getRGBByPantone('11-0103 TCX')).resolves.toBe('#F3ECE0');
+        // Official names use spaces, not the dataset's dashes.
+        await expect(getRGBByPantone('Cool Gray 9 C')).resolves.toBe('#75787B');
+        await expect(getRGBByPantone('Process Blue C')).resolves.toBe('#0085CA');
     });
 
     it('prefers the official conversion already used by existing palettes', async () => {
