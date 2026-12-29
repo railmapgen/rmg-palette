@@ -55,5 +55,5 @@
         "postinstall": "cd ./package && npm i",
         "preview": "vite preview"
     },
-    "version": "1.0.62"
+    "version": "1.0.63"
 }
