@@ -34,7 +34,7 @@ The browsing view (`#/`) is the public face: pick a country/region, expand a cit
 - `scripts/` — `build.sh` (app release build), `issuebot.sh` (bot commit/push), `prepublish.sh` (resources package release). These run in CI; do not run the release ones locally.
 - `.github/workflows/` — `check.yml` (PR checks), `issuebot.yml` (contributions), `build.yml` (app build/release, manual dispatch), `publish.yml` (npm publish, manual dispatch, `main` only).
 - `README.md` — data-format examples and the per-city colour reference table. Update the reference entry when adding a city from a known source; do not invent a source.
-- `.github/copilot-instructions.md` — an older agent guide. Where it disagrees with this file or the code, trust the code and this file, and fix the stale text if you touch that area.
+- `.github/muse-instructions.md` — a pointer to this file for Copilot surfaces that do not read `AGENTS.md` directly. Keep repository guidance in this file only; do not duplicate it there.
 
 ## Data model and invariants
 
