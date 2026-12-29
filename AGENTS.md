@@ -90,7 +90,7 @@ Node 24 in CI; the package scripts rely on `node --experimental-transform-types`
 - `npm install` — installs app dependencies and, via `postinstall`, `package/` dependencies.
 - `npm run build:resources` — build the resources package (also regenerates the compressed configs and `history.json`). Needed after data or `package/` changes, and once on a fresh clone before running the app.
 - `npm run dev` — Vite dev server; the app is at `http://localhost:5173/rmg-palette/` (note the base path). Routes are hash routes: `#/`, `#/new`, `#/picker`.
-- `npm run lint` — ESLint + Prettier over `src/` and `package/` (not Biome). `npm run lint:fix` to autofix.
+- `npm run lint` — Biome check (format, lint, and assist) over `src/` and `package/`, using the same rules as RMG. `npm run lint:fix` to autofix.
 - `npm test` — app tests (Vitest + coverage). It excludes `package/`; run package tests separately.
 - `npx vitest run src/path/to/file.test.tsx` — a focused app test.
 - `cd package && npm test` — resources tests, including the data sanity checks. Run this for any `public/resources/` change.

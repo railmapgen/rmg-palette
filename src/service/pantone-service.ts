@@ -1,4 +1,4 @@
-import { ColourHex } from '@railmapgen/rmg-palette-resources';
+import type { ColourHex } from '@railmapgen/rmg-palette-resources';
 
 const getQuery = (code: string) => `{ getColor(code:"${code}") { code, rgb { r g b }, hex, cmyk { c m y k } } }`;
 
@@ -13,5 +13,5 @@ export const getRGBByPantone = async (code: string, signal?: AbortSignal): Promi
         signal,
     });
     const data = await response.json();
-    return ('#' + data.data.getColor.hex) as ColourHex;
+    return `#${data.data.getColor.hex}` as ColourHex;
 };

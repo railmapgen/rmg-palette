@@ -1,15 +1,15 @@
-import classes from './submit-modal.module.css';
+import { Modal, Stepper } from '@mantine/core';
+import rmgRuntime from '@railmapgen/rmg-runtime';
 import { useEffect, useState } from 'react';
-import { DataSource, DRAFT_TICKET_KEY, InvalidReasonType } from '../../util/constants';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineErrorOutline } from 'react-icons/md';
 import { useRootSelector } from '../../redux';
 import { ticketSelectors } from '../../redux/ticket/ticket-slice';
-import { useTranslation } from 'react-i18next';
+import { type DataSource, DRAFT_TICKET_KEY, type InvalidReasonType } from '../../util/constants';
+import classes from './submit-modal.module.css';
 import SubmitModalStepError from './submit-modal-step-error';
 import SubmitModalStepJustification from './submit-modal-step-justification';
 import SubmitModalStepSubmit from './submit-modal-step-submit';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Modal, Stepper } from '@mantine/core';
-import { MdOutlineErrorOutline } from 'react-icons/md';
 
 interface SubmitModalProps {
     isOpen: boolean;

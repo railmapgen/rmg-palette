@@ -1,13 +1,13 @@
-import classes from './city-list.module.css';
-import { useTranslation } from 'react-i18next';
-import useTranslatedName from '../hooks/use-translated-name';
-import { useRootSelector } from '../../redux';
 import { Accordion, ActionIcon, Center, Text } from '@mantine/core';
-import PaletteCards from './palette-cards';
-import { MdEdit } from 'react-icons/md';
 import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Events } from '../../util/constants';
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdEdit } from 'react-icons/md';
+import { useRootSelector } from '../../redux';
+import { Events } from '../../util/constants';
+import useTranslatedName from '../hooks/use-translated-name';
+import classes from './city-list.module.css';
+import PaletteCards from './palette-cards';
 
 export default function CityList() {
     const { t } = useTranslation();
@@ -30,7 +30,7 @@ export default function CityList() {
     const handleCityEdit = async (cityCode: string) => {
         rmgRuntime.closeApp('rmg-palette-upload');
         setTimeout(() => {
-            rmgRuntime.openApp({ appId: 'rmg-palette-upload', hash: '/new?city=' + cityCode });
+            rmgRuntime.openApp({ appId: 'rmg-palette-upload', hash: `/new?city=${cityCode}` });
         }, 200);
         rmgRuntime.event(Events.EDIT_CITY, { city: cityCode });
     };

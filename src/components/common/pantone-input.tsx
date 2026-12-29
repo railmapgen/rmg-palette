@@ -1,10 +1,10 @@
-import { ColourHex } from '@railmapgen/rmg-palette-resources';
-import { getRGBByPantone } from '../../service/pantone-service';
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
-import { Loader, TextInput, TextInputProps } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
+import { Loader, TextInput, type TextInputProps } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
+import type { ColourHex } from '@railmapgen/rmg-palette-resources';
+import { type ChangeEvent, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { useTranslation } from 'react-i18next';
+import { getRGBByPantone } from '../../service/pantone-service';
 
 interface PantoneInputProps extends Omit<TextInputProps, 'onChange'> {
     value: string;

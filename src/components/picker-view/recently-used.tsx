@@ -1,13 +1,13 @@
-import { MdClose } from 'react-icons/md';
-import { useRootDispatch, useRootSelector } from '../../redux';
-import { useTranslation } from 'react-i18next';
-import { clearRecentlyUsed, removeRecentlyUsedItem } from '../../redux/app/app-slice';
-import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Events } from '../../util/constants';
-import { Theme } from '@railmapgen/rmg-palette-resources';
-import { useState } from 'react';
 import { Button, Group, Title } from '@mantine/core';
 import { RMSection, RMSectionBody, RMSectionHeader, RMThemeButton } from '@railmapgen/mantine-components';
+import type { Theme } from '@railmapgen/rmg-palette-resources';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdClose } from 'react-icons/md';
+import { useRootDispatch, useRootSelector } from '../../redux';
+import { clearRecentlyUsed, removeRecentlyUsedItem } from '../../redux/app/app-slice';
+import { Events } from '../../util/constants';
 
 type RecentlyUsedProps = {
     onApply: (theme: Theme) => void;
@@ -63,8 +63,8 @@ export default function RecentlyUsed({ onApply }: RecentlyUsedProps) {
                             key={theme.join('-')}
                             bg={theme[2]}
                             fg={theme[3]}
-                            aria-label={verb + ' ' + displayName}
-                            title={verb + ' ' + displayName}
+                            aria-label={`${verb} ${displayName}`}
+                            title={`${verb} ${displayName}`}
                             onClick={() => (isClearing ? handleRemoveItem(idx) : onApply(theme))}
                         >
                             {isClearing ? <MdClose /> : 'Aa'}

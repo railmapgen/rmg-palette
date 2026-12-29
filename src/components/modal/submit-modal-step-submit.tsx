@@ -1,16 +1,16 @@
-import classes from './submit-modal.module.css';
-import { MdChevronLeft, MdContentCopy, MdOpenInNew } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import { CityEntry, CountryEntry, PaletteEntry } from '@railmapgen/rmg-palette-resources';
+import { Anchor, Button, Group, List, Stack, Text, Textarea } from '@mantine/core';
+import type { CityEntry, CountryEntry, PaletteEntry } from '@railmapgen/rmg-palette-resources';
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdChevronLeft, MdContentCopy, MdOpenInNew } from 'react-icons/md';
 import {
     DATA_SOURCE_DISPLAY_TEXT,
-    DataSource,
-    getGitHubIssueDetailsBlock,
+    type DataSource,
     GITHUB_ISSUE_PREAMBLE,
+    getGitHubIssueDetailsBlock,
 } from '../../util/constants';
 import useTranslatedName from '../hooks/use-translated-name';
-import { Anchor, Button, Group, List, Stack, Text, Textarea } from '@mantine/core';
+import classes from './submit-modal.module.css';
 
 interface SubmitModalStepSubmitProps {
     countryEntry: CountryEntry | null;
@@ -43,14 +43,14 @@ export default function SubmitModalStepSubmit(props: SubmitModalStepSubmitProps)
     const fullSearchParams = new URLSearchParams({
         template: 'new-palettes-request.md',
         labels: 'resources',
-        title: 'Resources: New palettes of ' + cityEntry?.name?.en,
+        title: `Resources: New palettes of ${cityEntry?.name?.en}`,
         body: issueBody,
     });
 
     const manualSearchParams = new URLSearchParams({
         template: 'new-palettes-request.md',
         labels: 'resources',
-        title: 'Resources: New palettes of ' + cityEntry?.name?.en,
+        title: `Resources: New palettes of ${cityEntry?.name?.en}`,
     });
 
     const handleCopy = async () => {
@@ -68,9 +68,7 @@ export default function SubmitModalStepSubmit(props: SubmitModalStepSubmitProps)
                     <List.Item>
                         {t('Open')}{' '}
                         <Anchor
-                            href={
-                                'https://github.com/railmapgen/rmg-palette/issues/new?' + manualSearchParams.toString()
-                            }
+                            href={`https://github.com/railmapgen/rmg-palette/issues/new?${manualSearchParams.toString()}`}
                             target="_blank"
                         >
                             Issue: New Palettes Request <MdOpenInNew />
@@ -101,7 +99,7 @@ export default function SubmitModalStepSubmit(props: SubmitModalStepSubmitProps)
                     ml="auto"
                     onClick={() =>
                         window.open(
-                            'https://github.com/railmapgen/rmg-palette/issues/new?' + fullSearchParams.toString(),
+                            `https://github.com/railmapgen/rmg-palette/issues/new?${fullSearchParams.toString()}`,
                             '_blank'
                         )
                     }
