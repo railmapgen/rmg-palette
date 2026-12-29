@@ -17,10 +17,12 @@ export const normalisePantoneCode = (code: string): string =>
         .replace(/®/g, '')
         .replace(/\s+/g, ' ')
         .replace(/^PANTONE /, '')
-        .replace(/-([CU])$/, ' $1')
-        .replace(/^(\d+)([CU])$/, '$1 $2')
-        .replace(/^(\d{2})-(\d{4})(TCX)?$/, '$1-$2 TCX')
-        .replace(/^(\d{2}) (\d{4}) TCX$/, '$1-$2 TCX');
+        // Dashes become spaces, matching official names (Cool Gray 9 C,
+        // Process Blue C); TCX codes then get their dash back (13-0647 TCX).
+        .replace(/-/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^(\d{2}) (\d{4})( ?TCX)?$/, '$1-$2 TCX')
+        .replace(/(\d)([CU])$/, '$1 $2');
 
 let dataPromise: Promise<Record<string, string>> | undefined;
 
