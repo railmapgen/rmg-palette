@@ -1,4 +1,7 @@
-import MultiLangEntryCard from './multi-lang-entry-card';
+import { Group, NativeSelect, Stack, TextInput, Title } from '@mantine/core';
+import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
+import { useTranslation } from 'react-i18next';
+import { useRootDispatch, useRootSelector } from '../../redux';
 import {
     clearLines,
     populateTicket,
@@ -8,12 +11,9 @@ import {
     switchCityNameLang,
     updateCityName,
 } from '../../redux/ticket/ticket-slice';
-import { useRootDispatch, useRootSelector } from '../../redux';
-import { useTranslation } from 'react-i18next';
-import useTranslatedName from '../hooks/use-translated-name';
 import { getTicketByCityId } from '../../redux/ticket/util';
-import { Group, NativeSelect, Stack, TextInput, Title } from '@mantine/core';
-import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
+import useTranslatedName from '../hooks/use-translated-name';
+import MultiLangEntryCard from './multi-lang-entry-card';
 
 export default function CitySection() {
     const { t, i18n } = useTranslation();
@@ -33,7 +33,7 @@ export default function CitySection() {
             }))
             .toSorted((a, b) => a.label.localeCompare(b.label, i18n.languages[0])), // sort
 
-        { value: 'new', label: t('Add a city') + '...' },
+        { value: 'new', label: `${t('Add a city')}...` },
     ];
 
     const handleSelectCity = async (cityId: string) => {
@@ -73,7 +73,7 @@ export default function CitySection() {
                             value={newCity}
                             onChange={({ currentTarget: { value } }) => dispatch(setNewCity(value))}
                             error={
-                                newCity && newCity.match(/[^a-z]/)
+                                newCity?.match(/[^a-z]/)
                                     ? t('City code should contain lower case letters only')
                                     : undefined
                             }

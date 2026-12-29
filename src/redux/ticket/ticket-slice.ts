@@ -1,8 +1,12 @@
-import { CityEntry, CountryEntry, MonoColour, PaletteEntry } from '@railmapgen/rmg-palette-resources';
-import { LanguageCode, SUPPORTED_LANGUAGES } from '@railmapgen/rmg-translate';
-import { createSlice, EntityId, PayloadAction } from '@reduxjs/toolkit';
-import { InvalidReasonType, TicketInvalidReasonType } from '../../util/constants';
-import { getTranslationEntityInvalidReasons, PaletteEntryWithTranslationEntry, TranslationEntry } from './util';
+import { type CityEntry, type CountryEntry, MonoColour, type PaletteEntry } from '@railmapgen/rmg-palette-resources';
+import { type LanguageCode, SUPPORTED_LANGUAGES } from '@railmapgen/rmg-translate';
+import { createSlice, type EntityId, type PayloadAction } from '@reduxjs/toolkit';
+import { type InvalidReasonType, TicketInvalidReasonType } from '../../util/constants';
+import {
+    getTranslationEntityInvalidReasons,
+    type PaletteEntryWithTranslationEntry,
+    type TranslationEntry,
+} from './util';
 
 export type LineDetailUpdates = Partial<Omit<PaletteEntryWithTranslationEntry, 'nameEntity'>>;
 
@@ -126,7 +130,7 @@ const ticketSlice = createSlice({
         moveLineUp: (state, action: PayloadAction<string>) => {
             const keys = Object.keys(state.lines);
             const entryId = action.payload;
-            const currentIndex = keys.findIndex(key => key === entryId);
+            const currentIndex = keys.indexOf(entryId);
             if (currentIndex <= 0) {
                 return;
             }
@@ -136,14 +140,14 @@ const ticketSlice = createSlice({
             const chunk3 = keys.slice(currentIndex);
 
             state.lines = Object.fromEntries(
-                [chunk1, chunk2, chunk3].map(chunk => chunk.map(key => [key, state.lines[key]])).flat(1)
+                [chunk1, chunk2, chunk3].flatMap(chunk => chunk.map(key => [key, state.lines[key]]))
             );
         },
 
         moveLineDown: (state, action: PayloadAction<string>) => {
             const keys = Object.keys(state.lines);
             const entryId = action.payload;
-            const currentIndex = keys.findIndex(key => key === entryId);
+            const currentIndex = keys.indexOf(entryId);
             if (currentIndex < 0 || currentIndex >= keys.length - 1) {
                 return;
             }
@@ -153,7 +157,7 @@ const ticketSlice = createSlice({
             const chunk3 = keys.slice(currentIndex + 1);
 
             state.lines = Object.fromEntries(
-                [chunk1, chunk2, chunk3].map(chunk => chunk.map(key => [key, state.lines[key]])).flat(1)
+                [chunk1, chunk2, chunk3].flatMap(chunk => chunk.map(key => [key, state.lines[key]]))
             );
         },
 
@@ -198,7 +202,7 @@ const ticketSlice = createSlice({
             state.lines = getInitialState().lines;
         },
 
-        resetTicket: (state, action: PayloadAction<TicketState | undefined>) => action.payload ?? getInitialState(),
+        resetTicket: (_state, action: PayloadAction<TicketState | undefined>) => action.payload ?? getInitialState(),
 
         populateTicket: (state, action: PayloadAction<{ city: CityEntry; palettes: PaletteEntry[] }>) => {
             const { city, palettes } = action.payload;
@@ -213,10 +217,8 @@ const ticketSlice = createSlice({
                     lang as LanguageCode,
                     name,
                 ]);
-                return {
-                    ...acc,
-                    [crypto.randomUUID()]: { id, nameEntity, colour, fg: fg ?? MonoColour.white, pantone },
-                };
+                acc[crypto.randomUUID()] = { id, nameEntity, colour, fg: fg ?? MonoColour.white, pantone };
+                return acc;
             }, {});
         },
     },
@@ -294,17 +296,17 @@ export const ticketSelectors = {
         const countryConfig = countryList.find(config => config.id === country);
 
         if (Object.values(lines).some(line => line.id === '')) {
-            result['Overall'].push(TicketInvalidReasonType.LINE_CODE_UNDEFINED);
+            result.Overall.push(TicketInvalidReasonType.LINE_CODE_UNDEFINED);
         }
 
         if (new Set(Object.values(lines).map(line => line.id)).size !== Object.keys(lines).length) {
-            result['Overall'].push(TicketInvalidReasonType.LINE_CODE_DUPLICATED);
+            result.Overall.push(TicketInvalidReasonType.LINE_CODE_DUPLICATED);
         }
 
         if (countryConfig) {
             const officialLanguages = country === 'new' ? newCountryLangs : countryConfig.languages;
             Object.values(lines).forEach(line => {
-                result['Line ' + line.id] = getTranslationEntityInvalidReasons(line.nameEntity, officialLanguages);
+                result[`Line ${line.id}`] = getTranslationEntityInvalidReasons(line.nameEntity, officialLanguages);
             });
         }
 

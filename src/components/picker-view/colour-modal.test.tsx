@@ -1,11 +1,11 @@
+import { MonoColour } from '@railmapgen/rmg-palette-resources';
+import { screen, waitFor } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import { expect } from 'vitest';
+import rootReducer from '../../redux';
+import { createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
 import ColourModal from './colour-modal';
-import { createTestStore } from '../../setupTests';
-import rootReducer from '../../redux';
-import { userEvent } from '@testing-library/user-event';
-import { screen, waitFor } from '@testing-library/react';
-import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { expect } from 'vitest';
 
 const mockCallbacks = {
     onClose: vi.fn(),

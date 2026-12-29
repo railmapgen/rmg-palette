@@ -1,7 +1,7 @@
-import { render } from '../../test-utils';
 import { screen, waitFor } from '@testing-library/react';
-import PantoneInput from './pantone-input';
 import { userEvent } from '@testing-library/user-event';
+import { render } from '../../test-utils';
+import PantoneInput from './pantone-input';
 
 const mockFetch = vi.fn();
 const originalFetch = global.fetch;

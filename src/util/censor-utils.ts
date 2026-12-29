@@ -1,4 +1,4 @@
-import { CountryEntry } from '@railmapgen/rmg-palette-resources';
+import type { CountryEntry } from '@railmapgen/rmg-palette-resources';
 
 const chineseTimesZones = [
     'Asia/Shanghai',

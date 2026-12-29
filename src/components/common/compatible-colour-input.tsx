@@ -1,7 +1,7 @@
-import classes from './compatible-colour-input.module.css';
-import { ActionIcon, ColorInput, ColorInputProps } from '@mantine/core';
-import { MdOutlineColorize } from 'react-icons/md';
+import { ActionIcon, ColorInput, type ColorInputProps } from '@mantine/core';
 import { useRef } from 'react';
+import { MdOutlineColorize } from 'react-icons/md';
+import classes from './compatible-colour-input.module.css';
 
 const isEyeDropperSupported = !!window.EyeDropper;
 

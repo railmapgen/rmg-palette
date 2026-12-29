@@ -1,8 +1,8 @@
-import { describe, afterEach, it } from 'node:test';
 import assert from 'node:assert';
-import { isUpdateRequired, updateTheme } from './updater.ts';
-import { MonoColour } from './types.ts';
+import { afterEach, describe, it } from 'node:test';
 import { _clearCache } from './cached-fetch.ts';
+import { MonoColour } from './types.ts';
+import { isUpdateRequired, updateTheme } from './updater.ts';
 
 describe('Updater', () => {
     afterEach(() => {
@@ -10,7 +10,7 @@ describe('Updater', () => {
     });
 
     it('Can determine whether update is required based on last check time', async t => {
-        const now = new Date().getTime();
+        const now = Date.now();
         const mockFetch = t.mock.method(global, 'fetch', async () => ({
             json: () => Promise.resolve({ hongkong: now }),
         }));
@@ -26,7 +26,7 @@ describe('Updater', () => {
     });
 
     it('Can update theme or throw error as expected', async t => {
-        const now = new Date().getTime();
+        const now = Date.now();
         const mockFetch = t.mock.method(global, 'fetch', async (url: string) => {
             if (url.includes('history')) {
                 return { json: () => Promise.resolve({ hongkong: now }) };

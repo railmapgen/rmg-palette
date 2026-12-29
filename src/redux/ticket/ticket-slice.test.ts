@@ -1,3 +1,5 @@
+import { type CityEntry, type CountryEntry, MonoColour, type PaletteEntry } from '@railmapgen/rmg-palette-resources';
+import { TicketInvalidReasonType } from '../../util/constants';
 import rootReducer from '../index';
 import ticketReducer, {
     moveLineDown,
@@ -5,12 +7,10 @@ import ticketReducer, {
     populateTicket,
     removeCountryName,
     switchCountryNameLang,
+    type TicketState,
     ticketSelectors,
-    TicketState,
     updateCountryName,
 } from './ticket-slice';
-import { CityEntry, CountryEntry, MonoColour, PaletteEntry } from '@railmapgen/rmg-palette-resources';
-import { TicketInvalidReasonType } from '../../util/constants';
 
 const realStore = rootReducer.getState();
 
@@ -103,22 +103,22 @@ describe('TicketSlice', () => {
                     },
                 },
             };
-            expect(ticketSelectors.getLineErrors(initialState, countryList)['Overall']).toContain(
+            expect(ticketSelectors.getLineErrors(initialState, countryList).Overall).toContain(
                 TicketInvalidReasonType.LINE_CODE_UNDEFINED
             );
 
             initialState.lines['id-001'].id = 'twl';
-            expect(ticketSelectors.getLineErrors(initialState, countryList)['Overall']).not.toContain(
+            expect(ticketSelectors.getLineErrors(initialState, countryList).Overall).not.toContain(
                 TicketInvalidReasonType.LINE_CODE_UNDEFINED
             );
 
             initialState.lines['id-002'] = { ...initialState.lines['id-001'] };
-            expect(ticketSelectors.getLineErrors(initialState, countryList)['Overall']).toContain(
+            expect(ticketSelectors.getLineErrors(initialState, countryList).Overall).toContain(
                 TicketInvalidReasonType.LINE_CODE_DUPLICATED
             );
 
             initialState.lines['id-002'].id = 'ktl';
-            expect(ticketSelectors.getLineErrors(initialState, countryList)['Overall']).not.toContain(
+            expect(ticketSelectors.getLineErrors(initialState, countryList).Overall).not.toContain(
                 TicketInvalidReasonType.LINE_CODE_DUPLICATED
             );
         });

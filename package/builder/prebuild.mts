@@ -1,10 +1,10 @@
 // node --experimental-transform-types builder/prebuild.mts
 
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { readFile, writeFile } from 'fs/promises';
+import { execSync } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { CityEntry, CountryEntry } from '../src';
-import { execSync } from 'child_process';
 import { compressCityConfig, compressCountryConfig } from '../src/compressor.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -32,13 +32,12 @@ const run = async () => {
     const history = cityConfig.reduce<Record<string, number>>((acc, cur) => {
         console.log(`generateUpdateHistory(), getting last update time of ${cur.id}`);
         const lastCommitted = Number(
-            execSync(`git log -1 --pretty="format:%ct" ../public/resources/palettes/${cur.id}.json`).toString() + '000'
+            `${execSync(`git log -1 --pretty="format:%ct" ../public/resources/palettes/${cur.id}.json`).toString()}000`
         );
-        if (isNaN(lastCommitted)) {
-            return acc;
-        } else {
-            return { ...acc, [cur.id]: lastCommitted };
+        if (!Number.isNaN(lastCommitted)) {
+            acc[cur.id] = lastCommitted;
         }
+        return acc;
     }, {});
     await writeFile(path.join(sourcePath, 'history.json'), JSON.stringify(history));
 };

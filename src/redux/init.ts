@@ -1,10 +1,10 @@
-import { addRootListener, RootStore } from './index';
-import { DRAFT_TICKET_KEY, RECENTLY_USED_KEY } from '../util/constants';
-import { getTicketByCityId } from './ticket/util';
-import { populateTicket } from './ticket/ticket-slice';
-import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
-import { PaletteUsage, setRecentlyUsed } from './app/app-slice';
 import { updateTheme } from '@railmapgen/rmg-palette-resources';
+import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
+import { DRAFT_TICKET_KEY, RECENTLY_USED_KEY } from '../util/constants';
+import { type PaletteUsage, setRecentlyUsed } from './app/app-slice';
+import { addRootListener, type RootStore } from './index';
+import { populateTicket } from './ticket/ticket-slice';
+import { getTicketByCityId } from './ticket/util';
 
 const initRecentlyUsed = async (store: RootStore) => {
     try {
@@ -60,7 +60,7 @@ export const initPickerState = async (store: RootStore) => {
                         JSON.stringify(currentState.app.recentlyUsed) !== JSON.stringify(previousState.app.recentlyUsed)
                     );
                 },
-                effect: (action, listenApi) => {
+                effect: (_action, listenApi) => {
                     rmgRuntime.storage.set(RECENTLY_USED_KEY, JSON.stringify(listenApi.getState().app.recentlyUsed));
                 },
             })
@@ -88,7 +88,7 @@ export const initStore = async (store: RootStore) => {
                     JSON.stringify(currentState.ticket) !== JSON.stringify(previousState.ticket)
                 );
             },
-            effect: (action, listenerApi) => {
+            effect: (_action, listenerApi) => {
                 rmgRuntime.storage.set(DRAFT_TICKET_KEY, JSON.stringify(listenerApi.getState().ticket));
             },
         })

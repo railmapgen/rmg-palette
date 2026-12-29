@@ -11,7 +11,7 @@ Bootstrap, build, and test the repository:
 - `npm run build:resources` -- builds the resources package. Takes 7 seconds. NEVER CANCEL.
 - `npm run build` -- builds the main React application. Takes 9 seconds. NEVER CANCEL.
 - `npm run test` -- runs all tests with coverage. Takes 17 seconds. NEVER CANCEL.
-- `npm run lint` -- runs ESLint on src and package directories. Takes 6 seconds. NEVER CANCEL.
+- `npm run lint` -- runs Biome on src and package directories. Takes 6 seconds. NEVER CANCEL.
 
 Run the application:
 - ALWAYS run `npm install` first before any other commands.
@@ -55,8 +55,8 @@ ALWAYS manually validate changes by:
 - `npm run build` -- Build main app (requires TypeScript compilation + Vite build)
 - `npm run build:resources` -- Build only the resources package
 - `npm run test` -- Run tests with coverage
-- `npm run lint` -- Run ESLint
-- `npm run lint:fix` -- Fix ESLint issues automatically
+- `npm run lint` -- Run Biome
+- `npm run lint:fix` -- Fix Biome issues automatically
 - `npm run preview` -- Preview built application
 
 ### CI/CD Workflows
@@ -76,7 +76,7 @@ The repository has GitHub Actions workflows in `.github/workflows/`:
 ### Development Notes
 - Uses Vite as build tool with React plugin
 - TypeScript with strict configuration
-- ESLint for code quality (includes React and Prettier rules)
+- Biome for formatting and code quality
 - Vitest for testing with coverage
 - Mantine UI component library
 - PostCSS for styling

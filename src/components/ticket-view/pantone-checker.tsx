@@ -1,9 +1,9 @@
+import { Text, type TextProps } from '@mantine/core';
 import { useEffect } from 'react';
-import { getRGBByPantone } from '../../service/pantone-service';
 import { useTranslation } from 'react-i18next';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { setPantoneReady } from '../../redux/app/app-slice';
-import { Text, TextProps } from '@mantine/core';
+import { getRGBByPantone } from '../../service/pantone-service';
 
 export default function PantoneChecker(props: TextProps) {
     const { t } = useTranslation();
@@ -29,8 +29,8 @@ export default function PantoneChecker(props: TextProps) {
             {pantoneReady === undefined
                 ? t('Checking Pantone® service availability...')
                 : pantoneReady
-                  ? t('Pantone® service is ready') + ' ✅'
-                  : t('Pantone® service is not available') + ' ⚠️'}
+                  ? `${t('Pantone® service is ready')} ✅`
+                  : `${t('Pantone® service is not available')} ⚠️`}
         </Text>
     );
 }
