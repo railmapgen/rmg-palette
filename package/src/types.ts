@@ -25,7 +25,7 @@ export interface PaletteEntry {
      */
     fg?: MonoColour;
     /**
-     * Pantone colour. If defined, colour is converted with Pantone Color Finder (https://www.pantone.com/color-finder).
+     * Pantone colour. If defined, colour is the hex converted from that Pantone code (official conversion where available; see the Pantone lookup in rmg-palette).
      */
     pantone?: string;
 }
