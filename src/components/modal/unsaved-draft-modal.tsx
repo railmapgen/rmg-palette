@@ -1,9 +1,9 @@
-import { DRAFT_TICKET_KEY } from '../../util/constants';
-import { useRootDispatch } from '../../redux';
-import { resetTicket, TicketState } from '../../redux/ticket/ticket-slice';
-import { useTranslation } from 'react-i18next';
-import rmgRuntime from '@railmapgen/rmg-runtime';
 import { Button, Flex, Group, Modal, Text } from '@mantine/core';
+import rmgRuntime from '@railmapgen/rmg-runtime';
+import { useTranslation } from 'react-i18next';
+import { useRootDispatch } from '../../redux';
+import { resetTicket, type TicketState } from '../../redux/ticket/ticket-slice';
+import { DRAFT_TICKET_KEY } from '../../util/constants';
 
 interface DiscardDraftModalProps {
     isOpen: boolean;

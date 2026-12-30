@@ -1,9 +1,9 @@
-import PageHeader from './page-header';
+import { LoadingOverlay } from '@mantine/core';
+import { RMPage, RMPageBody } from '@railmapgen/mantine-components';
+import { useTranslation } from 'react-i18next';
 import { useRootSelector } from '../../redux';
 import CityList from './city-list';
-import { RMPage, RMPageBody } from '@railmapgen/mantine-components';
-import { LoadingOverlay } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
+import PageHeader from './page-header';
 
 export default function PaletteView() {
     const { t } = useTranslation();

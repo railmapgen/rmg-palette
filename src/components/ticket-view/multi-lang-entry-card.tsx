@@ -1,9 +1,9 @@
-import { MdAdd, MdDeleteOutline } from 'react-icons/md';
-import { TranslationEntry } from '../../redux/ticket/util';
-import { useTranslation } from 'react-i18next';
-import { LANGUAGE_NAMES, LanguageCode } from '@railmapgen/rmg-translate';
-import useTranslatedName from '../hooks/use-translated-name';
 import { ActionIcon, Box, Fieldset, Flex, Group, Select, TextInput } from '@mantine/core';
+import { LANGUAGE_NAMES, type LanguageCode } from '@railmapgen/rmg-translate';
+import { useTranslation } from 'react-i18next';
+import { MdAdd, MdDeleteOutline } from 'react-icons/md';
+import type { TranslationEntry } from '../../redux/ticket/util';
+import useTranslatedName from '../hooks/use-translated-name';
 
 interface MultiLangEntryCardProps {
     entries?: TranslationEntry[];
@@ -35,7 +35,7 @@ export const MultiLangEntryCardInner = (props: MultiLangEntryCardProps) => {
     return (
         <Fieldset legend={t('Multi-languages')}>
             {entries.map(([lang, name], idx, arr) => (
-                <Flex key={idx} pt={4} align="center" data-testid={'entry-card-stack-' + lang}>
+                <Flex key={idx} pt={4} align="center" data-testid={`entry-card-stack-${lang}`}>
                     <Group gap="xs" flex={1} grow>
                         <Select
                             size="xs"

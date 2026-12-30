@@ -3,9 +3,9 @@ import {
     combineReducers,
     configureStore,
     createListenerMiddleware,
-    TypedAddListener,
+    type TypedAddListener,
 } from '@reduxjs/toolkit';
-import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
+import { type TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 import appReducer from './app/app-slice';
 import ticketReducer from './ticket/ticket-slice';
 

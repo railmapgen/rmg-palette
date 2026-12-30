@@ -1,10 +1,10 @@
-import rootReducer from '../../redux';
-import { createTestStore } from '../../setupTests';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { render } from '../../test-utils';
-import RecentlyUsed from './recently-used';
 import { screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
+import rootReducer from '../../redux';
+import { createTestStore } from '../../setupTests';
+import { render } from '../../test-utils';
+import RecentlyUsed from './recently-used';
 
 const realStore = rootReducer.getState();
 const testStore = createTestStore({
