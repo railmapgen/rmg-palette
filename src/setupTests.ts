@@ -1,6 +1,6 @@
-import { createStore } from './redux';
 import crypto from 'node:crypto';
 import { setupTest } from '@railmapgen/mantine-components/utils';
+import { createStore } from './redux';
 
 setupTest();
 export const createTestStore = createStore;
@@ -32,7 +32,7 @@ global.fetch = vi.fn().mockImplementation((...args: any[]) => {
     } else if (args[0].includes('resources/palettes')) {
         const file = args[0].split('/').at(-1);
         return Promise.resolve({
-            json: () => import('../public/resources/palettes/' + file).then(module => module.default),
+            json: () => import(`../public/resources/palettes/${file}`).then(module => module.default),
         });
     } else {
         return originalFetch(args[0], args[1]);

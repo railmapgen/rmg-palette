@@ -1,4 +1,4 @@
-import { Translation } from '@railmapgen/rmg-translate';
+import type { Translation } from '@railmapgen/rmg-translate';
 
 /**
  * @property {string} 0 - Chinese characters

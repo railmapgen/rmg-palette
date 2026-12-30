@@ -1,9 +1,9 @@
+import { screen, waitFor } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import rootReducer, { type RootStore } from '../../redux';
+import { createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
 import CitySection from './city-section';
-import { screen, waitFor } from '@testing-library/react';
-import rootReducer, { RootStore } from '../../redux';
-import { createTestStore } from '../../setupTests';
-import { userEvent } from '@testing-library/user-event';
 
 const realStore = rootReducer.getState();
 let mockStore: RootStore;
@@ -32,9 +32,6 @@ describe('CitySection', () => {
         });
         vi.clearAllMocks();
         global.fetch = originalFetch;
-    });
-
-    beforeEach(() => {
         mockFetch.mockImplementation(url => {
             if (url.includes('guangzhou')) {
                 return Promise.resolve({

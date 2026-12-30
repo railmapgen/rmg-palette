@@ -1,7 +1,7 @@
+import { screen, within } from '@testing-library/react';
+import type { TranslationEntry } from '../../redux/ticket/util';
 import { render } from '../../test-utils';
 import MultiLangEntryCard from './multi-lang-entry-card';
-import { screen, within } from '@testing-library/react';
-import { TranslationEntry } from '../../redux/ticket/util';
 
 const mockEntries: TranslationEntry[] = [
     ['en', 'Hong Kong'],

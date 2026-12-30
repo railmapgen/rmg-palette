@@ -1,11 +1,11 @@
+import { MonoColour } from '@railmapgen/rmg-palette-resources';
+import { screen, waitFor } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import { expect } from 'vitest';
+import rootReducer from '../../redux';
+import { createTestStore } from '../../setupTests';
 import { render } from '../../test-utils';
 import ColourModal from './colour-modal';
-import { createTestStore } from '../../setupTests';
-import rootReducer from '../../redux';
-import { userEvent } from '@testing-library/user-event';
-import { screen, waitFor } from '@testing-library/react';
-import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { expect } from 'vitest';
 
 const mockCallbacks = {
     onClose: vi.fn(),
@@ -50,8 +50,10 @@ describe('ColourModal', () => {
 
         // input pantone code and fields changed to customised
         await user.clear(pantoneInput);
-        await user.type(pantoneInput, '129 C');
-        await waitFor(() => expect(pantoneInput).toBeDisabled(), { timeout: 1501 });
+        await user.type(pantoneInput, '129-c');
+        // local lookup resolves quickly, so assert the outcome rather than
+        // the transient disabled/loading state; the code is normalised
+        await waitFor(() => expect(pantoneInput).toHaveValue('129 C'), { timeout: 2000 });
         await waitFor(() => expect(pantoneInput).toBeEnabled());
         await waitFor(() => expect(screen.getByRole('textbox', { name: 'Line' })).toHaveDisplayValue('Customise'));
 

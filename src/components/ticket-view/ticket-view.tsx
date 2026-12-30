@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import CountrySection from './country-section';
-import CitySection from './city-section';
-import LinesSection from './lines-section';
-import { resetTicket, TicketState } from '../../redux/ticket/ticket-slice';
-import { useRootDispatch, useRootSelector } from '../../redux';
-import SubmitModal from '../modal/submit-modal';
-import { useTranslation } from 'react-i18next';
-import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
-import { DRAFT_TICKET_KEY, Events } from '../../util/constants';
-import UnsavedDraftModal from '../modal/unsaved-draft-modal';
 import { Button, Divider, Group, LoadingOverlay } from '@mantine/core';
 import { RMPage, RMPageBody, RMPageFooter } from '@railmapgen/mantine-components';
+import rmgRuntime, { logger } from '@railmapgen/rmg-runtime';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useRootDispatch, useRootSelector } from '../../redux';
+import { resetTicket, type TicketState } from '../../redux/ticket/ticket-slice';
+import { DRAFT_TICKET_KEY, Events } from '../../util/constants';
+import SubmitModal from '../modal/submit-modal';
+import UnsavedDraftModal from '../modal/unsaved-draft-modal';
+import CitySection from './city-section';
+import CountrySection from './country-section';
+import LinesSection from './lines-section';
 import OpenIssuesAlert from './open-issues-alert';
 
 export default function TicketView() {

@@ -1,11 +1,11 @@
-import CityPicker from './city-picker';
+import type { CountryEntry } from '@railmapgen/rmg-palette-resources';
 import { screen } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import i18n from '../../i18n/config';
-import { render } from '../../test-utils';
 import rootReducer from '../../redux';
 import { createTestStore } from '../../setupTests';
-import { userEvent } from '@testing-library/user-event';
-import { CountryEntry } from '@railmapgen/rmg-palette-resources';
+import { render } from '../../test-utils';
+import CityPicker from './city-picker';
 
 vi.mock('../../util/censor-utils', async importOriginal => {
     const module = await importOriginal<typeof import('../../util/censor-utils')>();

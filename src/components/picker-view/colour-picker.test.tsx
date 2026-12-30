@@ -1,7 +1,7 @@
-import ColourPicker from './colour-picker';
 import { screen, waitFor } from '@testing-library/react';
-import { render } from '../../test-utils';
 import { userEvent } from '@testing-library/user-event';
+import { render } from '../../test-utils';
+import ColourPicker from './colour-picker';
 
 const mockCallbacks = {
     onChange: vi.fn(),

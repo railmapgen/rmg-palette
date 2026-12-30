@@ -1,11 +1,11 @@
-import { createTestStore } from '../../setupTests';
-import { PaletteEntryWithTranslationEntry, TranslationEntry } from '../../redux/ticket/util';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
-import { render } from '../../test-utils';
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
-import { setPantoneReady } from '../../redux/app/app-slice';
 import { userEvent } from '@testing-library/user-event';
 import rootReducer from '../../redux';
+import { setPantoneReady } from '../../redux/app/app-slice';
+import type { PaletteEntryWithTranslationEntry, TranslationEntry } from '../../redux/ticket/util';
+import { createTestStore } from '../../setupTests';
+import { render } from '../../test-utils';
 import EditablePaletteCard from './editable-palette-card';
 
 const realStore = rootReducer.getState();

@@ -1,13 +1,13 @@
 import '@testing-library/jest-dom';
-import { ReactElement, ReactNode } from 'react';
-import { render, RenderOptions } from '@testing-library/react';
-import { Store } from 'redux';
-import { Provider } from 'react-redux';
-import { createTestStore } from './setupTests';
-import { MemoryRouter } from 'react-router-dom';
-import { I18nextProvider } from 'react-i18next';
-import i18n from './i18n/config';
 import { MantineProvider } from '@mantine/core';
+import { type RenderOptions, render } from '@testing-library/react';
+import type { ReactElement, ReactNode } from 'react';
+import { I18nextProvider } from 'react-i18next';
+import { Provider } from 'react-redux';
+import { MemoryRouter } from 'react-router-dom';
+import type { Store } from 'redux';
+import i18n from './i18n/config';
+import { createTestStore } from './setupTests';
 
 interface CustomRenderOptions extends Omit<RenderOptions, 'wrapper'> {
     store: Store;

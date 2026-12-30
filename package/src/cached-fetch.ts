@@ -1,5 +1,5 @@
-import type { CityEntry, CountryEntry, PaletteEntry } from './types';
 import { decompressCityConfig, decompressCountryConfig } from './compressor.ts';
+import type { CityEntry, CountryEntry, PaletteEntry } from './types';
 
 let RESPONSE_CACHE: Record<string, any> = {};
 

@@ -1,9 +1,9 @@
-import { ColourHex, MonoColour, PaletteEntry } from '@railmapgen/rmg-palette-resources';
+import { Badge, type ComboboxItem, type OptionsFilter, Select, type SelectProps } from '@mantine/core';
+import { type ColourHex, MonoColour, type PaletteEntry } from '@railmapgen/rmg-palette-resources';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import usePalette from '../hooks/use-palette';
 import useTranslatedName from '../hooks/use-translated-name';
-import { Badge, ComboboxItem, OptionsFilter, Select, SelectProps } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
 
 interface ColourPickerProps {
     city?: string;
@@ -20,7 +20,7 @@ export default function ColourPicker(props: ColourPickerProps) {
 
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const paletteList = usePalette(city);
-    const paletteMap = paletteList.reduce<Record<string, PaletteEntry>>((acc, cur) => ({ ...acc, [cur.id]: cur }), {});
+    const paletteMap = Object.fromEntries(paletteList.map(cur => [cur.id, cur])) as Record<string, PaletteEntry>;
 
     const defaultValue = defaultValueId && defaultValueId in paletteMap ? defaultValueId : null;
 

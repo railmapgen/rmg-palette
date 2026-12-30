@@ -1,18 +1,18 @@
-import classes from '../common/palette-card.module.css';
 import { ActionIcon, Card, Group, Stack, Switch, Text, TextInput } from '@mantine/core';
-import useTranslatedName from '../hooks/use-translated-name';
-import { ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
-import { useTranslation } from 'react-i18next';
-import { PaletteEntryWithTranslationEntry } from '../../redux/ticket/util';
-import { LineDetailUpdates } from '../../redux/ticket/ticket-slice';
-import { LanguageCode } from '@railmapgen/rmg-translate';
-import { useRootSelector } from '../../redux';
-import { useRef, useState } from 'react';
-import PantoneInput from '../common/pantone-input';
-import MultiLangEntryCard from './multi-lang-entry-card';
-import { MdContentCopy, MdDeleteOutline, MdEdit, MdKeyboardArrowDown, MdKeyboardArrowUp } from 'react-icons/md';
 import { RMLabelledSegmentedControl } from '@railmapgen/mantine-components';
+import { type ColourHex, MonoColour } from '@railmapgen/rmg-palette-resources';
+import type { LanguageCode } from '@railmapgen/rmg-translate';
+import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdContentCopy, MdDeleteOutline, MdEdit, MdKeyboardArrowDown, MdKeyboardArrowUp } from 'react-icons/md';
+import { useRootSelector } from '../../redux';
+import type { LineDetailUpdates } from '../../redux/ticket/ticket-slice';
+import type { PaletteEntryWithTranslationEntry } from '../../redux/ticket/util';
 import CompatibleColourInput from '../common/compatible-colour-input';
+import classes from '../common/palette-card.module.css';
+import PantoneInput from '../common/pantone-input';
+import useTranslatedName from '../hooks/use-translated-name';
+import MultiLangEntryCard from './multi-lang-entry-card';
 
 type EditablePaletteCardProps = {
     lineDetail: PaletteEntryWithTranslationEntry;
