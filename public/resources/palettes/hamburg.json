@@ -72,6 +72,24 @@
         }
     },
     {
+        "id": "hs5",
+        "colour": "#0089BD",
+        "fg": "#fff",
+        "name": {
+            "en": "S5",
+            "de": "S5"
+        }
+    },
+    {
+        "id": "hs7",
+        "colour": "#CE7822",
+        "fg": "#fff",
+        "name": {
+            "en": "S7",
+            "de": "S7"
+        }
+    },
+    {
         "id": "hak",
         "colour": "#f69323",
         "fg": "#fff",

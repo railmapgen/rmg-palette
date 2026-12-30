@@ -1,7 +1,7 @@
 [
     {
         "id": "cz1",
-        "colour": "#cd5c5c",
+        "colour": "#DA3D2A",
         "fg": "#fff",
         "name": {
             "en": "Line 1",
@@ -12,7 +12,7 @@
     },
     {
         "id": "cz2",
-        "colour": "#529fc9",
+        "colour": "#009BB5",
         "fg": "#fff",
         "name": {
             "en": "Line 2",
