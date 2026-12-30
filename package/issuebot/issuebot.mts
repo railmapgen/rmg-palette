@@ -1,6 +1,6 @@
-import { readFileSync, writeFileSync } from 'fs';
-import type { CityEntry, CountryEntry, PaletteEntry } from '../src';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
+import type { CityEntry, CountryEntry, PaletteEntry } from '../src';
 
 const readIssueBody = (): HTMLDetailsElement[] => {
     const issueBody = process.env.ISSUE_BODY;
@@ -17,7 +17,7 @@ const parseDetailsEl = (details: HTMLDetailsElement) => {
     return { type, value };
 };
 
-let cityID: string | undefined = undefined;
+let cityID: string | undefined;
 const detailEls = readIssueBody();
 const items = detailEls.map(parseDetailsEl);
 for (const { type, value } of items) {

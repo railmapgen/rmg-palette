@@ -1,5 +1,5 @@
-import { describe, it } from 'node:test';
 import assert from 'node:assert';
+import { describe, it } from 'node:test';
 import cityList from '../../public/resources/city-config.json' with { type: 'json' };
 import countryList from '../../public/resources/country-config.json' with { type: 'json' };
 import {

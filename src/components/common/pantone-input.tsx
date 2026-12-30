@@ -1,10 +1,10 @@
-import { ColourHex } from '@railmapgen/rmg-palette-resources';
-import { getRGBByPantone } from '../../service/pantone-service';
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
-import { Loader, TextInput, TextInputProps } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
+import { Loader, TextInput, type TextInputProps } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
+import type { ColourHex } from '@railmapgen/rmg-palette-resources';
+import { type ChangeEvent, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { useTranslation } from 'react-i18next';
+import { getRGBByPantone, normalisePantoneCode } from '../../service/pantone-service';
 
 interface PantoneInputProps extends Omit<TextInputProps, 'onChange'> {
     value: string;
@@ -36,9 +36,10 @@ export default function PantoneInput(props: PantoneInputProps) {
         controllerRef.current = new AbortController();
         setIsLoading(true);
         try {
-            const hex = await getRGBByPantone(nextValue, controllerRef.current.signal);
-            onChange(nextValue, hex);
-            setPantoneCode(nextValue);
+            const normalised = normalisePantoneCode(nextValue);
+            const hex = await getRGBByPantone(normalised, controllerRef.current.signal);
+            onChange(normalised, hex);
+            setPantoneCode(normalised);
         } catch {
             console.warn(`[rmg-palette] Unable to find Pantone colour ${nextValue}`);
             // force update and reset

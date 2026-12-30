@@ -1,8 +1,8 @@
+import { Button, Group, NativeSelect, Stack, Text, Textarea, TextInput } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { MdChevronLeft, MdChevronRight } from 'react-icons/md';
+import { DATA_SOURCE_DISPLAY_TEXT, type DataSource } from '../../util/constants';
 import useTranslatedName from '../hooks/use-translated-name';
-import { DATA_SOURCE_DISPLAY_TEXT, DataSource } from '../../util/constants';
-import { Button, Group, NativeSelect, Stack, Text, Textarea, TextInput } from '@mantine/core';
 import classes from './submit-modal.module.css';
 
 const urlValidator = (url: string): boolean => !!url.match(/^https?:\/\//)?.[0];
@@ -55,7 +55,7 @@ export default function SubmitModalStepJustification(props: SubmitModalStepJusti
                 />
                 <TextInput
                     label={t('Reference link')}
-                    placeholder={t('Enter a valid URL, e.g.') + ' https://en.wikipedia.org'}
+                    placeholder={`${t('Enter a valid URL, e.g.')} https://en.wikipedia.org`}
                     value={refLink}
                     onChange={({ currentTarget: { value } }) => onRefLinkChange(value)}
                     error={refLink && !urlValidator(refLink) ? t('URL is invalid') : undefined}

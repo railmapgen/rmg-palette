@@ -1,4 +1,4 @@
-import { getPalette, PaletteEntry } from '@railmapgen/rmg-palette-resources';
+import { getPalette, type PaletteEntry } from '@railmapgen/rmg-palette-resources';
 import { useEffect, useState } from 'react';
 
 export default function usePalette(cityCode?: string) {

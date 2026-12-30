@@ -1,5 +1,5 @@
-import { getTranslationEntityInvalidReasons, TranslationEntry } from './util';
 import { TranslationInvalidReasonType } from '../../util/constants';
+import { getTranslationEntityInvalidReasons, type TranslationEntry } from './util';
 
 describe('TicketUtil', () => {
     describe('TicketUtil - translation validation', () => {
