@@ -1,16 +1,16 @@
-import classes from './colour-modal.module.css';
+import { Badge, Button, Divider, Flex, Group, Stack } from '@mantine/core';
+import { RMLabelledSegmentedControl, RMPageBody, RMPageFooter } from '@railmapgen/mantine-components';
+import { type ColourHex, MonoColour, type Theme } from '@railmapgen/rmg-palette-resources';
 import { useEffect, useState } from 'react';
-import CityPicker from './city-picker';
-import ColourPicker from './colour-picker';
-import { ColourHex, MonoColour, Theme } from '@railmapgen/rmg-palette-resources';
 import { useTranslation } from 'react-i18next';
 import { useRootSelector } from '../../redux';
-import PantoneChecker from '../ticket-view/pantone-checker';
-import RecentlyUsed from './recently-used';
-import { Badge, Button, Divider, Flex, Group, Stack } from '@mantine/core';
-import PantoneInput from '../common/pantone-input';
-import { RMLabelledSegmentedControl, RMPageBody, RMPageFooter } from '@railmapgen/mantine-components';
 import CompatibleColourInput from '../common/compatible-colour-input';
+import PantoneInput from '../common/pantone-input';
+import PantoneChecker from '../ticket-view/pantone-checker';
+import CityPicker from './city-picker';
+import classes from './colour-modal.module.css';
+import ColourPicker from './colour-picker';
+import RecentlyUsed from './recently-used';
 
 const hexValidator = (value: string): boolean => {
     return !!value.match(/^#[0-9a-fA-F]{6}$/);

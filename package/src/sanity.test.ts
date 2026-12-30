@@ -1,9 +1,9 @@
-import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
+import { describe, it } from 'node:test';
+import { LANGUAGE_NAMES } from '@railmapgen/rmg-translate';
 import cityList from '../../public/resources/city-config.json' with { type: 'json' };
 import countryList from '../../public/resources/country-config.json' with { type: 'json' };
-import { LANGUAGE_NAMES } from '@railmapgen/rmg-translate';
 
 const translationAssertion = (nameObj: any) => {
     assert.equal(typeof nameObj, 'object');
@@ -30,7 +30,7 @@ describe('Sanity', () => {
         });
     });
 
-    allCities.forEach(cityId =>
+    allCities.forEach(cityId => {
         it(`Palette file of ${cityId} exists and follows type PaletteEntry[] and no duplicates`, async () => {
             const { default: palette } = await import(`../../public/resources/palettes/${cityId}.json`, {
                 with: { type: 'json' },
@@ -51,8 +51,8 @@ describe('Sanity', () => {
 
             // duplication check
             assert.equal(new Set(palette.map((line: any) => line.id)).size, palette.length);
-        })
-    );
+        });
+    });
 
     it('Check country-config.json follows type CountryEntry[]', () => {
         countryList.forEach(country => {

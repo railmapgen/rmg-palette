@@ -1,9 +1,9 @@
-import { render } from '../../test-utils';
-import SubmitModal from './submit-modal';
+import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import { fireEvent, screen } from '@testing-library/react';
 import rootReducer from '../../redux';
 import { createTestStore } from '../../setupTests';
-import { MonoColour } from '@railmapgen/rmg-palette-resources';
+import { render } from '../../test-utils';
+import SubmitModal from './submit-modal';
 
 const realStore = rootReducer.getState();
 

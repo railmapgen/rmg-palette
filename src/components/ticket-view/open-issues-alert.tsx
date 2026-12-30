@@ -1,17 +1,20 @@
-import classes from './open-issues-alert.module.css';
 import { Alert, Anchor, List, Text } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
-import { useEffect, useState } from 'react';
-import { GitHubIssue, OPEN_ISSUES_CACHE } from '../../service/github-api-service';
-import { useRootSelector } from '../../redux';
-import { ticketSelectors } from '../../redux/ticket/ticket-slice';
-import { MdOutlineWarning } from 'react-icons/md';
-import { formatDistanceToNow } from 'date-fns';
 import rmgRuntime from '@railmapgen/rmg-runtime';
-import { zhCN } from 'date-fns/locale/zh-CN';
-import { zhHK } from 'date-fns/locale/zh-HK';
+import { formatDistanceToNow } from 'date-fns';
+import { es } from 'date-fns/locale/es';
+import { fr } from 'date-fns/locale/fr';
 import { ja } from 'date-fns/locale/ja';
 import { ko } from 'date-fns/locale/ko';
+import { ru } from 'date-fns/locale/ru';
+import { zhCN } from 'date-fns/locale/zh-CN';
+import { zhHK } from 'date-fns/locale/zh-HK';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdOutlineWarning } from 'react-icons/md';
+import { useRootSelector } from '../../redux';
+import { ticketSelectors } from '../../redux/ticket/ticket-slice';
+import { type GitHubIssue, OPEN_ISSUES_CACHE } from '../../service/github-api-service';
+import classes from './open-issues-alert.module.css';
 
 const getLocale = () => {
     switch (rmgRuntime.getLanguage()) {
@@ -23,6 +26,12 @@ const getLocale = () => {
             return ja;
         case 'ko':
             return ko;
+        case 'fr':
+            return fr;
+        case 'es':
+            return es;
+        case 'ru':
+            return ru;
         default:
             return undefined;
     }
@@ -49,7 +58,7 @@ export default function OpenIssuesAlert() {
         <Alert
             color="orange"
             className={classes.alert}
-            title={t('Uploaded palettes pending review') + ': ' + openIssues.length}
+            title={`${t('Uploaded palettes pending review')}: ${openIssues.length}`}
             icon={<MdOutlineWarning />}
         >
             <List classNames={{ itemWrapper: classes['item-wrapper'], itemLabel: classes['item-label'] }} withPadding>

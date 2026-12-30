@@ -1,4 +1,4 @@
-import { LanguageCode, Translation } from '@railmapgen/rmg-translate';
+import type { LanguageCode, Translation } from '@railmapgen/rmg-translate';
 import { useTranslation } from 'react-i18next';
 
 export default function useTranslatedName(): {
@@ -23,8 +23,13 @@ export default function useTranslatedName(): {
                 officialLanguages
                     ?.filter(language => language !== i18n.language)
                     .map(language => name[language])
-                    .filter(name => !!name && displayName !== name)
-                    .reduce<string[]>((acc, cur) => (acc.includes(cur!) ? acc : [...acc, cur!]), [])
+                    .filter((name): name is string => !!name && displayName !== name)
+                    .reduce<string[]>((acc, cur) => {
+                        if (!acc.includes(cur)) {
+                            acc.push(cur);
+                        }
+                        return acc;
+                    }, [])
                     .join('/') ?? ''
             );
         },

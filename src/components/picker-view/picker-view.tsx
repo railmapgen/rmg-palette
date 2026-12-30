@@ -1,13 +1,13 @@
-import ColourModal from './colour-modal';
-import { useEffect, useRef, useState } from 'react';
-import { Events } from '../../util/constants';
-import { useSearchParams } from 'react-router-dom';
+import { LoadingOverlay } from '@mantine/core';
+import { RMPage } from '@railmapgen/mantine-components';
+import type { Theme } from '@railmapgen/rmg-palette-resources';
 import rmgRuntime from '@railmapgen/rmg-runtime';
-import { Theme } from '@railmapgen/rmg-palette-resources';
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import { addRecentlyUsed } from '../../redux/app/app-slice';
-import { RMPage } from '@railmapgen/mantine-components';
-import { LoadingOverlay } from '@mantine/core';
+import { Events } from '../../util/constants';
+import ColourModal from './colour-modal';
 
 const CHANNEL_PREFIX = 'rmg-palette-bridge--';
 
