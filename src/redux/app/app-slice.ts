@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { CityEntry, CountryEntry, Theme } from '@railmapgen/rmg-palette-resources';
+import type { CityEntry, CountryEntry, Theme } from '@railmapgen/rmg-palette-resources';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 export interface PaletteUsage {
     theme: Theme;

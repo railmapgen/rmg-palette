@@ -38,7 +38,7 @@ const getOpenIssuesByPage = async (page: number): Promise<GitHubIssue[]> => {
         per_page: '100',
         page: page.toString(),
     });
-    const res = await fetch(url + '?' + searchParams.toString());
+    const res = await fetch(`${url}?${searchParams.toString()}`);
     return await res.json();
 };
 

@@ -1,5 +1,9 @@
-import classes from './country-section.module.css';
-import MultiLangEntryCard from './multi-lang-entry-card';
+import { Group, MultiSelect, NativeSelect, Stack, TextInput, Title } from '@mantine/core';
+import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
+import { LANGUAGE_NAMES, type LanguageCode } from '@railmapgen/rmg-translate';
+import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useRootDispatch, useRootSelector } from '../../redux';
 import {
     removeCountryName,
     setCountry,
@@ -8,13 +12,9 @@ import {
     switchCountryNameLang,
     updateCountryName,
 } from '../../redux/ticket/ticket-slice';
-import { useRootDispatch, useRootSelector } from '../../redux';
-import { useTranslation } from 'react-i18next';
 import useTranslatedName from '../hooks/use-translated-name';
-import { LANGUAGE_NAMES, LanguageCode } from '@railmapgen/rmg-translate';
-import { Group, MultiSelect, NativeSelect, Stack, TextInput, Title } from '@mantine/core';
-import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
-import { useEffect } from 'react';
+import classes from './country-section.module.css';
+import MultiLangEntryCard from './multi-lang-entry-card';
 
 export default function CountrySection() {
     const { t, i18n } = useTranslation();

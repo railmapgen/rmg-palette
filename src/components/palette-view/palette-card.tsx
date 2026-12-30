@@ -1,11 +1,11 @@
-import classes from '../common/palette-card.module.css';
 import { Card, Code, Flex, Group, Text } from '@mantine/core';
-import { toRgb } from '../../util/colour-utils';
-import { PaletteEntry } from '../../../package/src';
-import useTranslatedName from '../hooks/use-translated-name';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import { useTranslation } from 'react-i18next';
+import type { PaletteEntry } from '../../../package/src';
 import { useRootSelector } from '../../redux';
+import { toRgb } from '../../util/colour-utils';
+import classes from '../common/palette-card.module.css';
+import useTranslatedName from '../hooks/use-translated-name';
 
 type PaletteCardProps = {
     line: PaletteEntry;

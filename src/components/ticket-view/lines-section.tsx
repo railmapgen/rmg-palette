@@ -1,3 +1,8 @@
+import { Button, Stack, Title } from '@mantine/core';
+import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
+import { useCallback, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MdAdd } from 'react-icons/md';
 import { useRootDispatch, useRootSelector } from '../../redux';
 import {
     addLine,
@@ -10,13 +15,8 @@ import {
     updateLineDetail,
     updateLineName,
 } from '../../redux/ticket/ticket-slice';
-import { MdAdd } from 'react-icons/md';
-import { useTranslation } from 'react-i18next';
-import PantoneChecker from './pantone-checker';
 import EditablePaletteCard from './editable-palette-card';
-import { Button, Stack, Title } from '@mantine/core';
-import { useCallback, useRef } from 'react';
-import { RMSection, RMSectionHeader } from '@railmapgen/mantine-components';
+import PantoneChecker from './pantone-checker';
 
 export default function LinesSection() {
     const { t } = useTranslation();

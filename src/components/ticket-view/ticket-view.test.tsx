@@ -1,12 +1,12 @@
-import { render } from '../../test-utils';
-import TicketView from './ticket-view';
-import { TicketState } from '../../redux/ticket/ticket-slice';
-import rootReducer, { RootStore } from '../../redux';
-import { DRAFT_TICKET_KEY } from '../../util/constants';
-import { act, fireEvent, screen } from '@testing-library/react';
-import { createTestStore } from '../../setupTests';
 import { MonoColour } from '@railmapgen/rmg-palette-resources';
 import rmgRuntime from '@railmapgen/rmg-runtime';
+import { act, fireEvent, screen } from '@testing-library/react';
+import rootReducer, { type RootStore } from '../../redux';
+import type { TicketState } from '../../redux/ticket/ticket-slice';
+import { createTestStore } from '../../setupTests';
+import { render } from '../../test-utils';
+import { DRAFT_TICKET_KEY } from '../../util/constants';
+import TicketView from './ticket-view';
 
 const realStore = rootReducer.getState();
 let mockStore: RootStore;

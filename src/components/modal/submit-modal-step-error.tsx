@@ -1,8 +1,8 @@
-import classes from './submit-modal.module.css';
-import { INVALID_REASON, InvalidReasonType } from '../../util/constants';
-import { useTranslation } from 'react-i18next';
-import useTranslatedName from '../hooks/use-translated-name';
 import { Button, Group, List, Stack, Text, Title } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+import { INVALID_REASON, type InvalidReasonType } from '../../util/constants';
+import useTranslatedName from '../hooks/use-translated-name';
+import classes from './submit-modal.module.css';
 
 interface SubmitModalStepErrorProps {
     countryErrors: InvalidReasonType[];

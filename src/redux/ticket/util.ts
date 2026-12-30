@@ -1,12 +1,12 @@
 import {
-    CityEntry,
-    ColourHex,
+    type CityEntry,
+    type ColourHex,
     getCityList,
     getPalette,
-    MonoColour,
-    PaletteEntry,
+    type MonoColour,
+    type PaletteEntry,
 } from '@railmapgen/rmg-palette-resources';
-import { LanguageCode } from '@railmapgen/rmg-translate';
+import type { LanguageCode } from '@railmapgen/rmg-translate';
 import { TranslationInvalidReasonType } from '../../util/constants';
 
 export type TranslationEntry = [LanguageCode, string];

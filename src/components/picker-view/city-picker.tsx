@@ -1,9 +1,9 @@
-import { CityEntry } from '@railmapgen/rmg-palette-resources';
+import { type ComboboxItem, type OptionsFilter, Select, type SelectProps } from '@mantine/core';
+import type { CityEntry } from '@railmapgen/rmg-palette-resources';
 import { useTranslation } from 'react-i18next';
+import type { CountryEntry } from '../../../package/src';
 import { useRootSelector } from '../../redux';
 import useTranslatedName from '../hooks/use-translated-name';
-import { ComboboxItem, OptionsFilter, Select, SelectProps } from '@mantine/core';
-import { CountryEntry } from '../../../package/src';
 import classes from './city-picker.module.css';
 
 interface CityPickerProps {
@@ -18,8 +18,8 @@ export default function CityPicker(props: CityPickerProps) {
     const { translateName } = useTranslatedName();
 
     const { countryList, cityList } = useRootSelector(state => state.app);
-    const cityMap = cityList.reduce<Record<string, CityEntry>>((acc, cur) => ({ ...acc, [cur.id]: cur }), {});
-    const countryMap = countryList.reduce<Record<string, CountryEntry>>((acc, cur) => ({ ...acc, [cur.id]: cur }), {});
+    const cityMap = Object.fromEntries(cityList.map(cur => [cur.id, cur])) as Record<string, CityEntry>;
+    const countryMap = Object.fromEntries(countryList.map(cur => [cur.id, cur])) as Record<string, CountryEntry>;
 
     const defaultValue = defaultValueId && defaultValueId in cityMap ? defaultValueId : null;
 
